@@ -12,13 +12,14 @@ function App() {
     try {
       setLoading(true);
       const day = new Date(dateStr).getDate();
-      const baseUrl = window.location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000';
       const response = await axios.get(`${baseUrl}/api/parental-legacy?day=${day}`);
       setData(response.data);
       setError(null);
     } catch (err) {
       console.error('Error fetching data:', err);
-      setError('Failed to load data. Please make sure the backend is running.');
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000';
+      setError(`Failed to load data from ${baseUrl}. Please ensure the backend is live and CORS is enabled.`);
     } finally {
       setLoading(false);
     }
